@@ -22,7 +22,7 @@ function displayHeader() {
                 <h1 class="name_header">Sylvain Zoogones</h1>
             </div>
             <button class="burger_menu" aria-label="Menu">
-                <i class="fas fa-bars"></i>
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
             <div class="nav_scroll_wrap">
                 <button class="nav_scroll_btn left is-hidden" aria-label="Faire défiler la navigation vers la gauche" type="button">
@@ -77,7 +77,12 @@ function displayHeader() {
     });
 
     initNavHorizontalScroll(navMenu, leftNavButton, rightNavButton);
-};
+}
+
+// Défilement fluide seulement si l'utilisateur n'a pas demandé à réduire les animations
+function scrollBehavior() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
 
 function initNavHorizontalScroll(navMenu, leftButton, rightButton) {
     if (!navMenu || !leftButton || !rightButton) return;
@@ -122,11 +127,11 @@ function initNavHorizontalScroll(navMenu, leftButton, rightButton) {
     };
 
     leftButton.addEventListener('click', () => {
-        navMenu.scrollBy({ left: -step, behavior: 'smooth' });
+        navMenu.scrollBy({ left: -step, behavior: scrollBehavior() });
     });
 
     rightButton.addEventListener('click', () => {
-        navMenu.scrollBy({ left: step, behavior: 'smooth' });
+        navMenu.scrollBy({ left: step, behavior: scrollBehavior() });
     });
 
     navMenu.addEventListener('scroll', updateButtons);
@@ -159,7 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.getElementById('header');
 
     window.addEventListener('scroll', () => {
-        let scrollTop = window.scrollY;
+        const scrollTop = window.scrollY;
 
         if (scrollTop > 100) {
             header.classList.add('scrolled');

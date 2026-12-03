@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="style/style-laptop.css">
   <link rel="stylesheet" href="style/style-desktop.css">
   <link rel="shortcut icon" href="assets/images/picto_perso/favicon.png" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
   <title>Sylvain ZOOGONES - Portfolio</title>
 </head>
 
@@ -654,13 +656,13 @@
           <a class="git-links" href="https://github.com/Sylvain-Z" target="_blank">
             <figure class="github-figure">
               <img src="./assets/images/logos/icons8-github-300.png" class="github-img" alt="github" />
-              <figcaption class="github-btn">Sylvain-Z</figcaption>
+              <figcaption class="github-btn">Sylvain-Z<span class="sr-only"> sur GitHub</span></figcaption>
             </figure>
           </a>
           <a class="git-links" href="https://gitlab.com/Sylvain-Z" target="_blank">
             <figure class="gitlab-figure">
               <img src="./assets/images/logos/icons8-gitlab-96.png" class="gitlab-img" alt="gitlab" />
-              <figcaption class="gitlab-btn">Sylvain-Z</figcaption>
+              <figcaption class="gitlab-btn">Sylvain-Z<span class="sr-only"> sur GitLab</span></figcaption>
             </figure>
           </a>
         </div>
@@ -917,8 +919,8 @@
           <a href="https://drive.google.com/file/d/1qP2PnITCKtPeJCzs-yCBce7_DW3Y7cXh/view?usp=drive_link"
             target="_blank"><img class="photo" src="./assets/images/contenu/photo_sz.png" alt="sylvain" /></a>
           <a id="CV" class="cv-link" href="https://drive.google.com/file/d/1qP2PnITCKtPeJCzs-yCBce7_DW3Y7cXh/view?usp=drive_link" target="_blank">CV</a>
-          <a class="btn picto_contact_phone" href="tel:+33646607754"><i class="fa-solid fa-phone fa-lg"></i></a>
-          <a class="btn picto_contact_mail" href="mailto:sylvain.zoogones@gmail.com"><i
+          <a class="btn picto_contact_phone" href="tel:+33646607754" aria-label="M'appeler"><i class="fa-solid fa-phone fa-lg" aria-hidden="true"></i></a>
+          <a class="btn picto_contact_mail" href="mailto:sylvain.zoogones@gmail.com" aria-label="M'envoyer un e-mail"><i aria-hidden="true"
               class="fa-solid fa-envelope fa-lg"></i></a>
         </div>
         <div class="projects_plus_ctn">
@@ -926,13 +928,13 @@
             <a class="git-links" href="https://github.com/Sylvain-Z" target="_blank">
               <figure class="github-figure">
                 <img src="./assets/images/logos/icons8-github-300.png" class="github-img" alt="github" />
-                <figcaption class="github-btn">Sylvain-Z</figcaption>
+                <figcaption class="github-btn">Sylvain-Z<span class="sr-only"> sur GitHub</span></figcaption>
               </figure>
             </a>
             <a class="git-links" href="https://gitlab.com/Sylvain-Z" target="_blank">
               <figure class="gitlab-figure">
                 <img src="./assets/images/logos/icons8-gitlab-96.png" class="gitlab-img" alt="gitlab" />
-                <figcaption class="gitlab-btn">Sylvain-Z</figcaption>
+                <figcaption class="gitlab-btn">Sylvain-Z<span class="sr-only"> sur GitLab</span></figcaption>
               </figure>
             </a>
           </div>
@@ -947,9 +949,12 @@
 
           <input type="hidden" name="access_key" value="9c4a6585-151a-4610-8891-dbfd27829bab">
 
-          <input type="text" name="name" placeholder="Nom et Prénom" required>
-          <input type="email" name="email" placeholder="Email" required>
-          <textarea name="message" placeholder="Message" required></textarea>
+          <label for="contact-name" class="sr-only">Nom et Prénom</label>
+          <input type="text" id="contact-name" name="name" placeholder="Nom et Prénom" required>
+          <label for="contact-email" class="sr-only">Email</label>
+          <input type="email" id="contact-email" name="email" placeholder="Email" required>
+          <label for="contact-message" class="sr-only">Message</label>
+          <textarea id="contact-message" name="message" placeholder="Message" required></textarea>
 
           <!-- hCaptcha Spam Protection -->
           <div class="h-captcha" data-captcha="true"></div>
@@ -972,7 +977,7 @@
   <script type="text/javascript" src="script/footer.js"></script>
 
   <!-- Back to top (desktop & laptop only via CSS media queries) -->
-  <a href="#" class="back-to-top" aria-label="Retour en haut"><i class="fas fa-arrow-up"></i></a>
+  <a href="#" class="back-to-top" aria-label="Retour en haut"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
   <script type="application/ld+json">
     {

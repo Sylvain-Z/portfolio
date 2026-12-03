@@ -39,7 +39,6 @@
         overflow-x: auto;
         overflow-y: hidden;
         max-width: 100%;
-        scroll-behavior: smooth;
         scrollbar-width: none;
         -ms-overflow-style: none;
     }
@@ -59,7 +58,6 @@
         color: var(--Yellow);
         background-color: transparent;
         cursor: pointer;
-        transition: opacity 0.2s ease, transform 0.2s ease;
         flex-shrink: 0;
     }
 

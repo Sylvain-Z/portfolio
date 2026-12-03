@@ -41,44 +41,58 @@
 @font-face {
     font-family: 'Lemon Milk';
     src: url('../assets/fonts/LemonMilk.otf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Caviar Dreams';
     src: url('../assets/fonts/CaviarDreams.ttf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Caviar Dreams Bold';
     src: url('../assets/fonts/CaviarDreams_Bold.ttf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'NeutraText Light';
     src: url('../assets/fonts/NeutraText-Light.otf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'NeutraText';
     src: url('../assets/fonts/NeutraText-Book.otf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'NeutraText Bold';
     src: url('../assets/fonts/NeutraText-Bold.otf');
+    font-display: swap;
 }
 
 /* PROPRIETES COMMUNES */
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth; /* pour les liens des ancres, scroll plutôt que téléportation */
+    }
+}
+
 html {
     font-size: 62.5%;
-    scroll-behavior: smooth; /* pour les liens des encres, scroll plutôt que téléportation, tous les défilements sont impacté sans disctinction */
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* Barre de défilement, appliquée partout */
+    scrollbar-width: thin; /* auto | thin | none */
+    scrollbar-color: var(--Yellow) var(--Black); /* thumb color | track color */
 }
 
 *>a {
@@ -307,7 +321,7 @@ nav a:hover {
     color: var(--Black);
     z-index: 2;
     margin-top: 0;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 .burger_menu:hover {
@@ -324,7 +338,7 @@ nav a:hover {
 }
 
 .burger_menu i {
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 header.scrolled .burger_menu {
@@ -506,7 +520,7 @@ h3 {
 #projects .card {
     padding: 0;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease;
 }
 
 .card:hover {
@@ -663,6 +677,7 @@ form button {
     background: var(--PurpleGradientBkg);
     border: 1px solid var(--PurpleDarker);
     font-size: var(--font-size-m);
+    margin-bottom: var(--space-m);
 }
 
 .projects_plus_ctn {
@@ -716,9 +731,6 @@ form button {
     border: 1px solid transparent;
 }
 
-.openPopup_btn {
-    margin-bottom: var(--space-m);
-}
 
 .button_book:hover,
 .button_contact:hover {
@@ -876,7 +888,7 @@ body.noscroll {
     text-transform: capitalize;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease;
     position: relative;
 }
 
@@ -1069,11 +1081,6 @@ body.noscroll {
     margin-bottom: var(--space-xxs);
 }
 
-
-* { /* Firefox */ /* Couleur pour la barre du navigateur, appliqué partout */
-    scrollbar-width: thin; /* auto | thin | none */ /* Firefox */
-    scrollbar-color: var(--Yellow) var(--Black); /* thumb color | track color */ /* marche pour Chrome, Safari, Edge et Firefox */
-}
 
 .popup_ctn,
 .contentToToggle,
@@ -1350,4 +1357,31 @@ textarea {
 
 .hidden {
     display: none;
+}
+
+/* Texte accessible aux lecteurs d'écran mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Réduit les animations pour les personnes qui l'ont demandé dans leur système.
+   Les animations restent jouées (durée quasi nulle) pour que les éléments
+   qui apparaissent en fondu (opacité 0 au départ) s'affichent quand même. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
