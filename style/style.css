@@ -1385,3 +1385,9 @@ textarea {
         scroll-behavior: auto !important;
     }
 }
+
+.card .card_date {
+    margin: var(--space-s) 0;
+    font-size: var(--font-size-s);
+    opacity: 0.7;
+}
