@@ -46,6 +46,11 @@ body.noscroll .back-to-top {
     overscroll-behavior: contain;
 }
 
+/* La fenêtre reçoit le focus à l'ouverture : pas de contour */
+.pp .popup_box:focus {
+    outline: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .popup_ctn.pp.active .popup_box {
         animation: ppIn 0.35s var(--sz-ease) both;

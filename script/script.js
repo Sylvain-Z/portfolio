@@ -78,8 +78,12 @@ function openPopupOnCardClick() {
                     defaultTab.click();
                 }
 
-                // Place le focus dans la popup (clavier et lecteurs d'écran)
-                popupContainers[index].querySelector('.closePopup_btn')?.focus({ preventScroll: true });
+                // Place le focus sur la fenêtre (clavier et lecteurs d'écran), sans anneau sur le bouton fermer
+                const popupBox = popupContainers[index].querySelector('.popup_box');
+                if (popupBox) {
+                    popupBox.setAttribute('tabindex', '-1');
+                    popupBox.focus({ preventScroll: true });
+                }
             }
         });
     });
