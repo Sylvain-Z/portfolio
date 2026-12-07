@@ -1,0 +1,142 @@
+/* ==========================================================================
+   MON SAVOIR FAIRE : verso des cartes
+   Fond sombre d'origine, titre de la carte, groupes avec intitulé et technos en
+   pastilles (même langage que les popups projets). Le recto est inchangé.
+   ========================================================================== */
+
+/* Chevron du recto : mêmes marges en haut et à droite */
+.skillsShow {
+    top: 24px;
+    right: 24px;
+}
+
+.verso.sk_verso {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: flex-start;
+    padding: 20px 20px 0;
+    background-color: var(--backGDarkerPlus-deco);
+    color: var(--White);
+    text-align: left;
+}
+
+/* Le titre et l'ancien chevron du recto ne transparaissent plus derrière le verso ouvert */
+.skill_card:has(.sk_verso:not(.hiddenList)) .skill_card-title,
+.skill_card:has(.sk_verso:not(.hiddenList)) .skillsHide {
+    visibility: hidden;
+}
+
+.verso.sk_verso.hiddenList {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .verso.sk_verso {
+        animation: skIn 0.25s ease-out both;
+    }
+}
+
+@keyframes skIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* En-tête : titre de la carte + bouton de retour */
+.sk_head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(250, 250, 250, 0.15);
+}
+
+.verso .sk_title {
+    margin: 0;
+    font-family: 'Caviar Dreams Bold', sans-serif;
+    font-size: var(--font-size-l);
+    line-height: 1.2;
+    color: var(--Yellow);
+}
+
+/* Chevron du verso : même place et même aspect que celui du recto, seul le sens change */
+.sk_close {
+    position: absolute;
+    top: 26px; /* 24px comme le recto + 2px : le glyphe « haut » est dessiné plus haut que le « bas » */
+    right: 24px;
+    display: block;
+    line-height: 0; /* comme le chevron du recto : pas de décalage dû à la hauteur de ligne */
+    color: var(--Yellow);
+}
+
+.sk_head {
+    padding-right: 32px;
+}
+
+/* Groupes */
+.sk_group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.verso .sk_label {
+    margin: 0;
+    font-family: 'Lemon Milk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 250, 0.6);
+}
+
+.verso .sk_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+}
+
+.verso .sk_pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: var(--border-radius-pills);
+    background: rgba(250, 250, 250, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(250, 250, 250, 0.12);
+    font-family: 'NeutraText Bold', sans-serif;
+    font-size: var(--font-size-s);
+    line-height: 1.2;
+    color: var(--White);
+}
+
+.verso .sk_pills li:has(img) {
+    padding-left: 4px;
+}
+
+.sk_pills img {
+    width: 18px;
+    height: 18px;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--White);
+    object-fit: contain;
+}
+
+/* Carte très remplie : défilement discret et fondu en bas pour signaler la suite */
+.verso.sk_verso {
+    scrollbar-color: var(--Yellow) transparent;
+}
+
+.verso.sk_verso::after {
+    content: "";
+    position: sticky;
+    bottom: 0;
+    flex-shrink: 0;
+    height: 28px;
+    margin-top: auto;
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+}

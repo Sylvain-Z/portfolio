@@ -999,11 +999,6 @@ body.noscroll {
     background-image: url('../assets/images/contenu/SkillsDevFront.jpg');
 }
 
-#ai-recto {
-    background-image: url('../assets/images/contenu/SkillsAi.jpg');
-    background-position: 0 -100px;
-}
-
 #DevOps-recto {
     background-image: url('../assets/images/contenu/Ops.jpg');
     background-position: -55px 0;
@@ -1153,6 +1148,18 @@ body.noscroll {
 
 .CGU p {
     margin: 10px auto;
+}
+
+.CGU a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--Yellow);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.CGU a:hover {
+    color: var(--Yellow);
 }
 
 #journey>p {

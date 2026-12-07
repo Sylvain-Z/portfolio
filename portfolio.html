@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style/style-desktop.css">
   <link rel="stylesheet" href="style/style-showcase.css">
   <link rel="stylesheet" href="style/style-popup.css">
+  <link rel="stylesheet" href="style/style-skills.css">
   <link rel="shortcut icon" href="assets/images/picto_perso/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
@@ -811,47 +812,55 @@
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
           </div>
-          <div class="verso hiddenList">
-            <p>Stack Principale</p>
-            <p>Intégration</p>
-            <ul>
-              <li>Html - Css - Scss - Javascript</li>
-              <li>Typescript</li>
-            </ul>
-            <p>Technologies Front et Back</p>
-            <ul>
-              <li>React.js - Node.js (Express)</li>
-              <li>Next.js</li>
-              <li>MySql - PostgreSQL</li>
-            </ul>
-            <p>Technologies connues</p>
-            <ul>
-              <li>Angular - Vue.js</li>
-              <li>Spring Boot</li>
-              <li>Java</li>
-              <li>Python - Django</li>
-            </ul>
-            <p>Notions</p>
-            <ul>
-              <li>Php</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="skill_card">
-          <div id="ai-recto" class="recto">
-            <div class="skill_card-title-div">
-              <h3 class="skill_card-title">Machine Learning & Deep Learning</h3>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Développement FullStack</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
             </div>
-            <i class="skillsHide"></i> <!-- affichage géré en JS -->
-            <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
-          </div>
-          <div class="verso hiddenList">
-            <ul>
-              <li>Python</li>
-              <li>Google Colab</li>
-              <li>Jupyter Notebook</li>
-            </ul>
+            <div class="sk_group">
+              <p class="sk_label">Stack principale · Intégration</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-html-240.png" alt="" />HTML</li>
+                <li><img src="./assets/images/logos/icons8-css-240.png" alt="" />CSS</li>
+                <li><img src="./assets/images/logos/icons8-toupet-240.png" alt="" />SCSS</li>
+                <li><img src="./assets/images/logos/icons8-javascript-256.png" alt="" />JavaScript</li>
+                <li><img src="./assets/images/logos/icons8-typescript-96.png" alt="" />TypeScript</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Technologies Front et Back</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-react-native-256.png" alt="" />React.js</li>
+                <li><img src="./assets/images/logos/icons8-nodejs-256.png" alt="" />Node.js (Express)</li>
+                <li><img src="./assets/images/logos/icons8-suivantjs-144.png" alt="" />Next.js</li>
+                <li><img src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="" />MySQL</li>
+                <li><img src="./assets/images/logos/icons8-postgres-144.png" alt="" />PostgreSQL</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Technologies connues</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-angular-96.png" alt="" />Angular</li>
+                <li><img src="./assets/images/logos/icons8-vue-js-144.png" alt="" />Vue.js</li>
+                <li><img src="./assets/images/logos/icons8-logo-de-printemps-144.png" alt="" />Spring Boot</li>
+                <li><img src="./assets/images/logos/icons8-logo-java-coffee-cup-144.png" alt="" />Java</li>
+                <li><img src="./assets/images/logos/icons8-django-144.png" alt="" />Django</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Notions</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/php.png" alt="" />PHP</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Machine Learning</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-python-144.png" alt="" />Python</li>
+                <li><img src="./assets/images/logos/icons8-google-colab-144.png" alt="" />Google Colab</li>
+                <li><img src="./assets/images/logos/icons8-jupyter-144.png" alt="" />Jupyter Notebook</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -863,16 +872,24 @@
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
           </div>
-          <div class="verso hiddenList">
-            <ul>
-              <li>Virtualisation - Linux</li>
-              <li>Docker</li>
-              <li>Kubernetes</li>
-              <li>Terraform</li>
-              <li>CI/CD</li>
-              <li>GitLab - Github</li>
-              <li>Cmd</li>
-            </ul>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">DevOps</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
+            </div>
+            <div class="sk_group">
+              <ul class="sk_pills">
+                <li>Virtualisation</li>
+                <li><img src="./assets/images/logos/icons8-linux-144.png" alt="" />Linux</li>
+                <li><img src="./assets/images/logos/icons8-docker-144.png" alt="" />Docker</li>
+                <li><img src="./assets/images/logos/icons8-kubernetes-144.png" alt="" />Kubernetes</li>
+                <li><img src="./assets/images/logos/icons8-terraform-144.png" alt="" />Terraform</li>
+                <li>CI/CD</li>
+                <li><img src="./assets/images/logos/icons8-gitlab-96.png" alt="" />GitLab</li>
+                <li><img src="./assets/images/logos/icons8-github-300.png" alt="" />GitHub</li>
+                <li><img src="./assets/images/logos/icons8-console-144.png" alt="" />Ligne de commande</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -884,38 +901,22 @@
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
           </div>
-          <div class="verso hiddenList">
-            <ul>
-              <li>Méthode Agile</li>
-              <li>GitLab (issues, boards, milestones)</li>
-              <li>Pilotage de projet en autonomie</li>
-              <li>Priorisation et suivi des tâches</li>
-              <li>Coordination d'une équipe de développeurs</li>
-              <li>Code review</li>
-              <li>Rédaction de documentation technique</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="skill_card">
-          <div id="softskills-recto" class="recto">
-            <div class="skill_card-title-div">
-              <h3 class="skill_card-title">Soft Skills</h3>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Gestion de projet</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
             </div>
-            <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
-            <i class="skillsHide"></i> <!-- affichage géré en JS -->
-          </div>
-          <div class="verso hiddenList">
-            <p>Je suis</p>
-            <ul>
-              <li>Autodidacte</li>
-              <li>Organisé</li>
-              <li>Curieux</li>
-              <li>Créatif</li>
-              <li>Polyvalent</li>
-              <li>Adaptable</li>
-              <li>Doté d'un esprit d'équipe</li>
-            </ul>
+            <div class="sk_group">
+              <ul class="sk_pills">
+                <li>Méthode Agile</li>
+                <li>GitLab (issues, boards, milestones)</li>
+                <li>Pilotage de projet en autonomie</li>
+                <li>Priorisation et suivi des tâches</li>
+                <li>Coordination d'une équipe de développeurs</li>
+                <li>Code review</li>
+                <li>Rédaction de documentation technique</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -927,17 +928,54 @@
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
           </div>
-          <div class="verso hiddenList">
-            <p>Collaboration</p>
-            <ul>
-              <li>Git - GitHub - GitLab</li>
-              <li>Postman</li>
-            </ul>
-            <p>Environnement de travail</p>
-            <ul>
-              <li>VSC</li>
-              <li>IntelliJ</li>
-            </ul>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Outils</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Collaboration</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-github-300.png" alt="" />GitHub</li>
+                <li><img src="./assets/images/logos/icons8-gitlab-96.png" alt="" />GitLab</li>
+                <li><img src="./assets/images/logos/postman.png" alt="" />Postman</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Environnement de travail</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-visual-studio-code-2019-144.png" alt="" />VS Code</li>
+                <li><img src="./assets/images/logos/icons8-intellij-idea-144.png" alt="" />IntelliJ</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="skill_card">
+          <div id="softskills-recto" class="recto">
+            <div class="skill_card-title-div">
+              <h3 class="skill_card-title">Soft Skills</h3>
+            </div>
+            <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
+            <i class="skillsHide"></i> <!-- affichage géré en JS -->
+          </div>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Soft Skills</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Je suis</p>
+              <ul class="sk_pills">
+                <li>Autodidacte</li>
+                <li>Organisé</li>
+                <li>Curieux</li>
+                <li>Créatif</li>
+                <li>Polyvalent</li>
+                <li>Adaptable</li>
+                <li>Doté d'un esprit d'équipe</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -949,19 +987,27 @@
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
           </div>
-          <div class="verso hiddenList">
-            <p>Design 2D</p>
-            <ul>
-              <li>Photoshop</li>
-              <li>Illustrator</li>
-              <li>Indesign</li>
-              <li>Figma</li>
-            </ul>
-            <p>Design 3D</p>
-            <ul>
-              <li>Modélisation 3D</li>
-              <li>Fabrication Additive</li>
-            </ul>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Design</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Design 2D</p>
+              <ul class="sk_pills">
+                <li><img src="./assets/images/logos/icons8-adobe-photoshop-144.png" alt="" />Photoshop</li>
+                <li><img src="./assets/images/logos/icons8-adobe-illustrator-144.png" alt="" />Illustrator</li>
+                <li><img src="./assets/images/logos/icons8-adobe-indesign-144.png" alt="" />InDesign</li>
+                <li><img src="./assets/images/logos/icons8-figma-144.png" alt="" />Figma</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Design 3D</p>
+              <ul class="sk_pills">
+                <li>Modélisation 3D</li>
+                <li>Fabrication Additive</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -973,18 +1019,26 @@
             <i class="fa-solid fa-chevron-down fa-lg skillsShow"></i>
             <i class="skillsHide"></i> <!-- affichage géré en JS -->
           </div>
-          <div class="verso hiddenList">
-            <p>Sport</p>
-            <ul>
-              <li>Fitness</li>
-              <li>Skateboard</li>
-              <li>Snowboard</li>
-            </ul>
-            <p>Musique</p>
-            <ul>
-              <li>Piano</li>
-              <li>Groupe de Musique</li>
-            </ul>
+          <div class="verso hiddenList sk_verso">
+            <div class="sk_head">
+              <p class="sk_title">Loisirs</p>
+              <span class="sk_close" aria-hidden="true"><i class="fa-solid fa-chevron-up fa-lg"></i></span>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Sport</p>
+              <ul class="sk_pills">
+                <li>Fitness</li>
+                <li>Skateboard</li>
+                <li>Snowboard</li>
+              </ul>
+            </div>
+            <div class="sk_group">
+              <p class="sk_label">Musique</p>
+              <ul class="sk_pills">
+                <li>Piano</li>
+                <li>Groupe de Musique</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -1123,7 +1177,6 @@
         "Terraform",
         "Git",
         "CI/CD",
-        "Machine Learning",
         "Intelligence Artificielle",
         "Systèmes d'information",
         "Design produit"
