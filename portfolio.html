@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style/style-tablet.css">
   <link rel="stylesheet" href="style/style-laptop.css">
   <link rel="stylesheet" href="style/style-desktop.css">
+  <link rel="stylesheet" href="style/style-showcase.css">
   <link rel="shortcut icon" href="assets/images/picto_perso/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
@@ -24,13 +25,66 @@
 
   <main class="main_page">
 
-    <section class="section1">
-      <p class="citation">"Je suis un designer devenu développeur full-stack."</p>
-      <p class="citation2">En Mastère Expert Informatique et Systèmes d'Information à Lyon et en alternance chez
-        The QA Company, je pilote un projet en autonomie tout en développant sur une application IA en production.
-        Mon objectif : allier solidité technique et vision projet, de la conception jusqu'à la mise en production.
-      </p>
-      <div class="fontawesome-ctn"><i class="fas fa-chevron-down fa-lg"></i></div>
+    <section class="sz-hero" aria-labelledby="hero-title">
+      <div class="sz-hero_text">
+        <p class="sz-kicker">Développeur full-stack · Lyon</p>
+        <h2 id="hero-title" class="sz-hero_title">Designer devenu développeur full-stack</h2>
+        <p class="sz-hero_lead">En Mastère Expert Informatique et Systèmes d'Information à Lyon et en alternance chez
+          The QA Company, je pilote un projet en autonomie tout en développant sur une application IA en production.
+          Mon objectif : allier solidité technique et vision projet, de la conception jusqu'à la mise en production.</p>
+        <div class="sz-actions">
+          <a class="sz-btn sz-btn--solid" href="#projects">Voir mes projets <i class="fa-solid fa-chevron-right fa-xs" aria-hidden="true"></i></a>
+          <a class="sz-btn sz-btn--ghost" href="#contact">Me contacter</a>
+        </div>
+      </div>
+
+      <div class="sz-stage" aria-label="Mon poste actuel et mes outils">
+        <article class="sz-window sz-job sz-enter" style="--d: 0.1s">
+          <div class="sz-window_bar"><img class="sz-window_logo" src="./assets/images/logos/TheQACompanyLogo.png" alt="" />The QA Company · QAnswer</div>
+          <div class="sz-window_body">
+            <div class="sz-row sz-row--head">
+              <div>
+                <h3 class="sz-row_title">Développeur full-stack</h3>
+                <p class="sz-row_sub">Alternance · application IA en production</p>
+              </div>
+              <span class="sz-pill sz-pill--green">En poste</span>
+            </div>
+            <ul class="sz-lines">
+              <li><span>Frontend</span><b>React.js</b></li>
+              <li><span>Tests</span><b>End-to-end</b></li>
+              <li><span>Livraison</span><b>CI/CD</b></li>
+              <li><span>Revue</span><b>Code reviews</b></li>
+            </ul>
+            <p class="sz-total"><span>Lead documentation technique</span><b>4 devs</b></p>
+            <a class="sz-window_foot" href="https://app.qanswer.ai/" target="_blank" rel="noopener">app.qanswer.ai <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+          </div>
+        </article>
+
+        <article class="sz-tile sz-tile--yellow sz-t1 sz-enter" style="--d: 0.25s">
+          <img class="sz-tile_logo" src="./assets/images/logos/icons8-react-native-256.png" alt="" />
+          <p class="sz-tile_big">React</p>
+          <p class="sz-tile_sub">Mon quotidien · Frontend</p>
+        </article>
+
+        <article class="sz-window sz-stack sz-t2 sz-enter" style="--d: 0.4s">
+          <p class="sz-window_label">Ma stack · au quotidien</p>
+          <ul class="sz-icons">
+            <li><img src="./assets/images/logos/icons8-typescript-96.png" alt="TypeScript" /></li>
+            <li><img src="./assets/images/logos/icons8-nodejs-256.png" alt="Node.js" /></li>
+            <li><img src="./assets/images/logos/icons8-postgres-144.png" alt="PostgreSQL" /></li>
+            <li><img src="./assets/images/logos/icons8-docker-144.png" alt="Docker" /></li>
+            <li><img src="./assets/images/logos/icons8-python-144.png" alt="Python" /></li>
+            <li><img src="./assets/images/logos/icons8-gitlab-96.png" alt="GitLab CI/CD" /></li>
+          </ul>
+        </article>
+
+        <article class="sz-tile sz-tile--dark sz-t3 sz-enter" style="--d: 0.55s">
+          <p class="sz-tile_big">Bac+5</p>
+          <p class="sz-tile_sub">EPSI · Mastère Expert SI</p>
+        </article>
+      </div>
+
+      <a class="sz-scroll fontawesome-ctn" href="#formations" aria-label="Aller à ma formation"><i class="fas fa-chevron-down fa-lg" aria-hidden="true"></i></a>
     </section>
 
     <section id="formations" class="section_part">
@@ -57,6 +111,7 @@
         </article>
       </div>
     </section>
+
 
 
     <!-- ------------------------------- PROJETS ------------------------------- -->

@@ -171,5 +171,15 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             header.classList.remove('scrolled');
         }
+
+        // Masque le repère de scroll du hero dès que l'utilisateur descend
+        document.body.classList.toggle('page-scrolled', scrollTop > 40);
     });
+
+    // Hauteur réelle du header, utilisée par le hero pour remplir l'écran
+    const syncHeaderHeight = () => {
+        document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
 });
