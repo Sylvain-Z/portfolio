@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style/style-laptop.css">
   <link rel="stylesheet" href="style/style-desktop.css">
   <link rel="stylesheet" href="style/style-showcase.css">
+  <link rel="stylesheet" href="style/style-popup.css">
   <link rel="shortcut icon" href="assets/images/picto_perso/favicon.png" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
@@ -41,7 +42,7 @@
 
       <div class="sz-stage" aria-label="Mon poste actuel et mes outils">
         <article class="sz-window sz-job sz-enter" style="--d: 0.1s">
-          <div class="sz-window_bar"><img class="sz-window_logo" src="./assets/images/logos/TheQACompanyLogo.png" alt="" />The QA Company · QAnswer</div>
+          <div class="sz-window_bar"><img class="sz-window_logo" src="./assets/images/logos/LogoTheQACompany.png" alt="" />The QA Company · QAnswer</div>
           <div class="sz-window_body">
             <div class="sz-row sz-row--head">
               <div>
@@ -185,265 +186,307 @@
       <!-- POPUPS PROJETS -->
 
       <!-- Popup The QA Company -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>The QA Company</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'qanswer-desc')">Description</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-qa-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoTheQACompany.png" alt="" />
+            <span>The QA Company · Alternance</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="qanswer-desc">
-            <div class="popup-links">
-              <a  href="https://app.qanswer.ai/" target="_blank">Qanswer <i class="fa-solid fa-link fa-xs"></i></a>
-              <a href="https://doc.qanswer.ai/" target="_blank">QanswerDoc <i class="fa-solid fa-link fa-xs"></i></a>
-            </div>
-            <div class="skills">
-              <div class="technologies">
-                <img class="logo" src="./assets/images/logos/icons8-react-native-256.png" alt="logo react"
-                  title="react.js" />
-                <img class="logo typescript" src="./assets/images/logos/icons8-typescript-96resized.png"
-                  alt="logo typescript" title="typescript" />
-                <img class="logo" src="./assets/images/logos/icons8-suivantjs-144.png" alt="logo next.js"
-                  title="next.js" />
-              </div>
-            </div>
-            <p><strong>Alternance (Bachelor puis Mastère)</strong></p>
-            <p><strong>Développeur Frontend · Lead du projet QAnswerDocs</strong></p>
-            <p><strong>QAnswerDocs</strong>, la documentation de QAnswer, dont je suis responsable</p>
-            <ul>
-              <li>Pilotage du projet en autonomie : priorisation et suivi des tâches</li>
-              <li>Coordination de 4 développeurs frontend : chacun documente les features qu'il livre sur
-                QAnswer, j'en assure l'intégration et la cohérence avec l'application</li>
-              <li>Code reviews des contributions de l'équipe</li>
-              <li>Migration de la documentation vers Next.js, avec traduction multilingue (i18n)</li>
-              <li>Rédaction des procédures, mise en page et style des ressources</li>
-            </ul>
-            <p><strong>QAnswer</strong>, une plateforme de création d'assistants IA utilisée par des institutions
-              publiques</p>
-            <ul>
-              <li>Développement de fonctionnalités frontend (React, TypeScript)</li>
-              <li>Panneau de suivi des statistiques</li>
-              <li>Contributions transverses : tests end-to-end, CI/CD</li>
-            </ul>
 
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-qa-title" class="pp_title">The QA Company</h2>
+              <p class="pp_role">Développeur frontend · Lead QAnswerDocs</p>
+              <p class="pp_meta">Alternance, Bachelor puis Mastère</p>
+            </div>
+            <span class="sz-pill sz-pill--green">En poste</span>
+          </div>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-react-native-256.png" alt="" />React</li>
+              <li><img src="./assets/images/logos/icons8-typescript-96.png" alt="" />TypeScript</li>
+              <li><img src="./assets/images/logos/icons8-suivantjs-144.png" alt="" />Next.js</li>
+            </ul>
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://app.qanswer.ai/" target="_blank" rel="noopener">Ouvrir QAnswer <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+              <a class="sz-btn sz-btn--ghost" href="https://doc.qanswer.ai/" target="_blank" rel="noopener">Lire la doc <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="tabs pp_tabs" role="tablist">
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'qanswer-docs')">QAnswerDocs</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'qanswer-app')">QAnswer</button>
+          </div>
+
+          <div class="tab-content pp_panel" id="qanswer-docs" role="tabpanel">
+            <div class="pp_text">
+              <p><strong>QAnswerDocs</strong>, la documentation de QAnswer, dont je suis responsable.</p>
+              <ul>
+                <li>Pilotage du projet en autonomie : priorisation et suivi des tâches</li>
+                <li>Coordination de 4 développeurs frontend : chacun documente les features qu'il livre sur
+                  QAnswer, j'en assure l'intégration et la cohérence avec l'application</li>
+                <li>Code reviews des contributions de l'équipe</li>
+                <li>Migration de la documentation vers Next.js, avec traduction multilingue (i18n)</li>
+                <li>Rédaction des procédures, mise en page et style des ressources</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">4 devs</p><p class="sz-tile_sub">coordonnés sur le projet</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">Next.js</p><p class="sz-tile_sub">migration et i18n</p></div>
+            </div>
+          </div>
+
+          <div class="tab-content pp_panel" id="qanswer-app" role="tabpanel">
+            <div class="pp_text">
+              <p><strong>QAnswer</strong>, une plateforme de création d'assistants IA utilisée par des institutions
+                publiques.</p>
+              <ul>
+                <li>Développement de fonctionnalités frontend (React, TypeScript)</li>
+                <li>Panneau de suivi des statistiques</li>
+                <li>Contributions transverses : tests end-to-end, CI/CD</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">React</p><p class="sz-tile_sub">frontend au quotidien</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">E2E · CI/CD</p><p class="sz-tile_sub">tests et livraison</p></div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Popup CovIt -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>CovIT</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'covit-desc')">Description</button>
-            <button class="tab-button" onclick="openTab(event, 'covit-features')">Fonctionnalités</button>
-            <button class="tab-button" onclick="openTab(event, 'covit-maquette')">Maquette</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-covit-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoCovIT.png" alt="" />
+            <span>CovIT · Data et IA</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="covit-desc">
-            <div class="popup-links">
-              <a href="https://github.com/MisterPlop/CovIT-EPSIcurieux" target="_blank">GitHub Repo <i class="fa-solid fa-link fa-xs"></i></a>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-covit-title" class="pp_title">CovIT</h2>
+              <p class="pp_role">Gestion et prédiction des données du Covid-19</p>
+              <p class="pp_meta">ETL, analyse de données et application web</p>
             </div>
-            <div class="skills">
-              <div class="technologies">
-                <img class="logo" src="./assets/images/logos/icons8-python-144.png" alt="logo python"
-                  title="python" />
-                <img class="logo" src="./assets/images/logos/icons8-jupyter-144.png" alt="logo jupyter"
-                  title="jupyter" />
-                <img class="logo" src="./assets/images/logos/icons8-graffiti-144.png" alt="logo grafana"
-                  title="grafana" />
-                <img class="logo" src="./assets/images/logos/icons8-postgres-144.png" alt="logo postgres"
-                  title="postgresql" />
-                <img class="logo" src="./assets/images/logos/icons8-react-native-256.png" alt="logo react"
-                  title="react.js" />
-                <div class="merge_logo">
-                  <img class="logo merge_logo1" src="./assets/images/logos/icons8-nodejs-240.png" alt="logo node"
-                    title="node.js" />
-                  <img class="logo merge_logo2" src="./assets/images/logos/icons8-nodejs-256.png" alt="logo node js"
-                    title="node.js" />
-                </div>
-              </div>
-            </div>
-            <!-- ----------------------- -->
-            <p><strong>Application de gestion des données du Covid-19.</strong></p>
-            <p>Réalisation d'un ETL</p>
-            <p>Nettoyage et analyse de données</p>
-            <p>Base de données avec Postgres et Dbeaver</p>
-            <p>Datavisualisation avec Grafana</p>
-            <p>API pour la gestion des données</p>
-            <p>Application Web</p>
-            <ul>
-              <li>Intégration des vues grafana via Iframe</li>
-              <li>Session utilisateurs</li>
-              <li>Profil admin et user</li>
-              <li>Lecture, ajout, modification et suppression des données</li>
+          </div>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-python-144.png" alt="" />Python</li>
+              <li><img src="./assets/images/logos/icons8-jupyter-144.png" alt="" />Jupyter</li>
+              <li><img src="./assets/images/logos/icons8-postgres-144.png" alt="" />PostgreSQL</li>
+              <li><img src="./assets/images/logos/icons8-graffiti-144.png" alt="" />Grafana</li>
+              <li><img src="./assets/images/logos/icons8-react-native-256.png" alt="" />React</li>
+              <li><img src="./assets/images/logos/icons8-nodejs-256.png" alt="" />Node.js</li>
             </ul>
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://github.com/MisterPlop/CovIT-EPSIcurieux" target="_blank" rel="noopener">Voir le code <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
           </div>
-          <div class="fonctionnalities tab-content" id="covit-features">
-            <article class="fonctionnalities-ctn  fonctionnalities-ctnPopup">
-              <div class="fonctionnalities-colonne">
-                <p>Partition de l'application pour 3 pays</p>
-                <p class="fonctionnalities-title">❖ Suisse</p>
+
+          <div class="tabs pp_tabs" role="tablist">
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'covit-desc')">Description</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'covit-features')">Fonctionnalités</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'covit-maquette')">Maquette</button>
+          </div>
+
+          <div class="tab-content pp_panel" id="covit-desc" role="tabpanel">
+            <div class="pp_text">
+              <p><strong>Application de gestion des données du Covid-19.</strong></p>
+              <ul>
+                <li>Réalisation d'un ETL</li>
+                <li>Nettoyage et analyse de données</li>
+                <li>Base de données avec Postgres et DBeaver</li>
+                <li>Datavisualisation avec Grafana</li>
+                <li>API pour la gestion des données</li>
+              </ul>
+              <p><strong>Application web</strong></p>
+              <ul>
+                <li>Intégration des vues Grafana via iframe</li>
+                <li>Sessions utilisateurs</li>
+                <li>Profils admin et utilisateur</li>
+                <li>Lecture, ajout, modification et suppression des données</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">3 pays</p><p class="sz-tile_sub">France, Suisse, USA</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">Grafana</p><p class="sz-tile_sub">datavisualisation</p></div>
+            </div>
+          </div>
+
+          <div class="tab-content pp_panel pp_panel--full" id="covit-features" role="tabpanel">
+            <p class="pp_lead">Partition de l'application pour 3 pays.</p>
+            <div class="pp_groups">
+              <div class="pp_group">
+                <h3 class="pp_group-title">Suisse</h3>
                 <ul>
                   <li>Traduction : français, italien, allemand</li>
                   <li>Prédiction IA</li>
                 </ul>
-                <p class="fonctionnalities-title">❖ France</p>
+              </div>
+              <div class="pp_group">
+                <h3 class="pp_group-title">France</h3>
                 <ul>
                   <li>Français uniquement</li>
                   <li>Prédiction IA</li>
-                  <li>Visualisation des données Iframe Grafana</li>
+                  <li>Visualisation des données (iframe Grafana)</li>
                   <li>Filtres des données par pays et par métrique</li>
                 </ul>
               </div>
-              <div class="fonctionnalities-colonne">
-                <p class="fonctionnalities-title">❖ USA</p>
+              <div class="pp_group">
+                <h3 class="pp_group-title">USA</h3>
                 <ul>
                   <li>Anglais uniquement</li>
                   <li>Prédiction IA</li>
-                  <li>Visualisation des données Iframe Grafana</li>
+                  <li>Visualisation des données (iframe Grafana)</li>
                   <li>Filtres des données par pays et par métrique</li>
                 </ul>
-                <p class="fonctionnalities-title">Espace data analysts</p>
+              </div>
+              <div class="pp_group">
+                <h3 class="pp_group-title">Espace data analysts</h3>
                 <ul>
-                  <li>Rôles utilisateurs et administrateur</li>
+                  <li>Rôles utilisateur et administrateur</li>
                   <li>Gestion des données</li>
-                  <li>Ajout, Modification et suppression des données</li>
-                  <li>Lecture et Modification des informations personnelles</li>
-                  <li>Création et suppression de compte (Admin)</li>
+                  <li>Ajout, modification et suppression des données</li>
+                  <li>Lecture et modification des informations personnelles</li>
+                  <li>Création et suppression de compte (admin)</li>
                   <li>Dump de la base de données</li>
                 </ul>
               </div>
-            </article>
+            </div>
           </div>
-          <div class="maquettesHtml-img desktop tab-content" id="covit-maquette">
-            <figure>
-              <figcaption>Page d'accueil</figcaption>
-              <img src="./assets/images/contenu/Covit/01_Choix_du_pays.jpg" alt="Page d'accueil CovIt"
-                title="Desktop - Accueil - Choix du pays">
-            </figure>
-            <figure>
-              <figcaption>Page prédiction Suisse</figcaption>
-              <img src="./assets/images/contenu/Covit/02_Predict_Ch.jpg" alt="Page prédiction Suisse"
-                title="Desktop - Prediction Suisse">
-            </figure>
-            <figure>
-              <figcaption>Page prédiction France</figcaption>
-              <img src="./assets/images/contenu/Covit/02_Predict_FR.jpg" alt="Page prédiction France"
-                title="Desktop - Prediction France">
-            </figure>
-            <figure>
-              <figcaption>Page prédiction USA</figcaption>
-              <img src="./assets/images/contenu/Covit/02_Predict_USA.jpg" alt="Page prédiction USA"
-                title="Desktop - Prediction USA">
-            </figure>
-            <figure>
-              <figcaption>Page prédiction USA réponse</figcaption>
-              <img src="./assets/images/contenu/Covit/02_Predict_USA_Prediction.jpg" alt="Page prédiction USA"
-                title="Desktop - Prediction USA">
-            </figure>
-            <figure>
-              <figcaption>Visualisation des données USA</figcaption>
-              <img src="./assets/images/contenu/Covit/03_Dataviz_USA.jpg" alt="Page prédiction USA"
-                title="Desktop - Prediction USA">
-            </figure>
-            <figure>
-              <figcaption>Tableau de bord gestion des données</figcaption>
-              <img src="./assets/images/contenu/Covit/04_DataManagement_USA.jpg" alt="Page dashboard"
-                title="Desktop - Dashboard">
-            </figure>
-            <figure>
-              <figcaption>Formulaire d'ajout de données</figcaption>
-              <img src="./assets/images/contenu/Covit/05_DataManagement_AddData_USA.jpg"
-                alt="Page dashboard ajouter des données" title="Desktop - Formulaire d'ajout de données">
-            </figure>
-            <figure>
-              <figcaption>Gestion des données Edition, Suppression</figcaption>
-              <img src="./assets/images/contenu/Covit/07_DataManagement_EditData_USA.jpg"
-                alt="Page dashboard modifier des données" title="Desktop - Formulaire de modification des données">
-            </figure>
-            <figure>
-              <figcaption>Dump de données</figcaption>
-              <img src="./assets/images/contenu/Covit/10_DataManagement_DumpDB_Canceled_USA.jpg"
-                alt="Page dashboard dump de données annulé" title="Desktop - Message d'erreur dump de données">
-            </figure>
-            <figure>
-              <figcaption>Dump de données</figcaption>
-              <img src="./assets/images/contenu/Covit/10_DataManagement_DumpDB_Confirmed_USA.jpg"
-                alt="Page dashboard dump de données confirmé" title="Desktop - Message de confirmation dump de données">
-            </figure>
-            <figure>
-              <figcaption>Profil utilisateur</figcaption>
-              <img src="./assets/images/contenu/Covit/11_UserAccount_MyInfos_USA.jpg" alt="Page profil utilisateur"
-                title="Desktop - Formulaire d'ajout de données">
-            </figure>
-            <figure>
-              <figcaption>Panneau administrateur</figcaption>
-              <img src="./assets/images/contenu/Covit/12_UserAccount_UserList_USA.jpg" alt="Page panneau administrateur"
-                title="Desktop - Panneau administrateur">
-            </figure>
-            <figure>
-              <figcaption>Création de compte</figcaption>
-              <img src="./assets/images/contenu/Covit/13_UserAccount_CreatAccount_USA.jpg"
-                alt="Page création de profil utilisateur" title="Desktop - création de profil utilisateur">
-            </figure>
+
+          <div class="tab-content pp_panel pp_panel--full" id="covit-maquette" role="tabpanel">
+            <div class="pp_gallery pp_gallery--desktop">
+              <figure>
+                <img src="./assets/images/contenu/Covit/01_Choix_du_pays.jpg" alt="Page d'accueil de CovIT, choix du pays" loading="lazy" />
+                <figcaption>Page d'accueil</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/02_Predict_Ch.jpg" alt="Page de prédiction pour la Suisse" loading="lazy" />
+                <figcaption>Prédiction Suisse</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/02_Predict_FR.jpg" alt="Page de prédiction pour la France" loading="lazy" />
+                <figcaption>Prédiction France</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/02_Predict_USA.jpg" alt="Page de prédiction pour les USA" loading="lazy" />
+                <figcaption>Prédiction USA</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/02_Predict_USA_Prediction.jpg" alt="Résultat de la prédiction pour les USA" loading="lazy" />
+                <figcaption>Résultat de prédiction USA</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/03_Dataviz_USA.jpg" alt="Visualisation des données des USA" loading="lazy" />
+                <figcaption>Visualisation des données USA</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/04_DataManagement_USA.jpg" alt="Tableau de bord de gestion des données" loading="lazy" />
+                <figcaption>Tableau de bord des données</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/05_DataManagement_AddData_USA.jpg" alt="Formulaire d'ajout de données" loading="lazy" />
+                <figcaption>Formulaire d'ajout</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/07_DataManagement_EditData_USA.jpg" alt="Édition et suppression des données" loading="lazy" />
+                <figcaption>Édition et suppression</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/10_DataManagement_DumpDB_Canceled_USA.jpg" alt="Message de dump de données annulé" loading="lazy" />
+                <figcaption>Dump annulé</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/10_DataManagement_DumpDB_Confirmed_USA.jpg" alt="Message de dump de données confirmé" loading="lazy" />
+                <figcaption>Dump confirmé</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/11_UserAccount_MyInfos_USA.jpg" alt="Page de profil utilisateur" loading="lazy" />
+                <figcaption>Profil utilisateur</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/12_UserAccount_UserList_USA.jpg" alt="Panneau administrateur, liste des utilisateurs" loading="lazy" />
+                <figcaption>Panneau administrateur</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/Covit/13_UserAccount_CreatAccount_USA.jpg" alt="Formulaire de création de compte" loading="lazy" />
+                <figcaption>Création de compte</figcaption>
+              </figure>
+            </div>
           </div>
+
         </div>
       </div>
 
       <!-- Popup OZES STORE -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>OZES STORE</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'ozes-desc')">Description</button>
-            <button class="tab-button" onclick="openTab(event, 'ozes-func')">Fonctionnalités</button>
-            <button class="tab-button" onclick="openTab(event, 'ozes-mobile')">Mobile</button>
-            <button class="tab-button" onclick="openTab(event, 'ozes-desktop')">Desktop</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-ozes-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoOZES.png" alt="" />
+            <span>OZES STORE · E-commerce</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="ozes-desc">
-            <div class="popup-links">
-              <a href="projet_ozes_store.html">Détails</a>
-              <a href="https://github.com/Sylvain-Z/ozes_store" target="_blank">GitHub Repo <i class="fa-solid fa-link fa-xs"></i></a>
-              <a href="https://ozes-store.vercel.app/" target="_blank">App Démo <i class="fa-solid fa-link fa-xs"></i></a>
-              <a href="https://sylvainzoogones.wixsite.com/ozes-store" target="_blank">Site CMS <i class="fa-solid fa-link fa-xs"></i></a>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-ozes-title" class="pp_title">OZES STORE</h2>
+              <p class="pp_role">Site e-commerce</p>
+              <p class="pp_meta">Refonte du site précédemment réalisé avec un CMS</p>
             </div>
-            <section class="skills">
-              <div class="technologies">
-                <img class="logo" src="./assets/images/logos/icons8-react-native-256.png" alt="logo react"
-                  title="react.js" />
-                <div class="merge_logo">
-                  <img class="logo merge_logo1" src="./assets/images/logos/icons8-nodejs-240.png" alt="logo node"
-                    title="node.js" />
-                  <img class="logo merge_logo2" src="./assets/images/logos/icons8-nodejs-256.png" alt="logo node js"
-                    title="node.js" />
-                </div>
-                <img class="logo" src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="logo mysql"
-                  title="mysql" />
-                <img class="logo" src="./assets/images/logos/icons8-toupet-240.png" alt="logo sass" title="scss" />
-              </div>
-            </section>
-            <p><strong>Site e-commerce</strong></p>
-            <p>Il s'agit de la refonte du site précédemment réalisé avec un CMS.</p>
-            <p>Dans cette nouvelle version du site j'ai développé :</p>
-            <ul>
-              <li>Galerie des produits</li>
-              <li>Mise en place et gestion d'un panier d'achat</li>
-              <li>Mise en place du paiement via Stripe</li>
-              <li>Formulaire de contact</li>
-              <li>Sécurisation des routes API</li>
-              <li>CRUD complet comptes clients et employés</li>
-              <li>Rôles administrateurs et modérateurs</li>
-              <li>Messagerie interne entre les clients et les employés</li>
-              <li>Gestion des commandes</li>
-              <li>Gestion des stocks des produits</li>
-            </ul>
           </div>
-          <div class="fonctionnalities tab-content" id="ozes-func">
-            <article class="fonctionnalities-ctn fonctionnalities-ctnPopup">
-              <div class="fonctionnalities-colonne">
-                <p class="fonctionnalities-title">Publiques</p>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-react-native-256.png" alt="" />React</li>
+              <li><img src="./assets/images/logos/icons8-nodejs-256.png" alt="" />Node.js</li>
+              <li><img src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="" />MySQL</li>
+              <li><img src="./assets/images/logos/icons8-toupet-240.png" alt="" />Sass</li>
+            </ul>
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://ozes-store.vercel.app/" target="_blank" rel="noopener">Voir la démo <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+              <a class="sz-btn sz-btn--ghost" href="https://github.com/Sylvain-Z/ozes_store" target="_blank" rel="noopener">Voir le code <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+              <a class="sz-btn sz-btn--ghost" href="https://sylvainzoogones.wixsite.com/ozes-store" target="_blank" rel="noopener">Ancien site (CMS) <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="tabs pp_tabs" role="tablist">
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'ozes-desc')">Description</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'ozes-func')">Fonctionnalités</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'ozes-mobile')">Mobile</button>
+            <button class="tab-button" type="button" role="tab" onclick="openTab(event, 'ozes-desktop')">Desktop</button>
+          </div>
+
+          <div class="tab-content pp_panel" id="ozes-desc" role="tabpanel">
+            <div class="pp_text">
+              <p>Dans cette nouvelle version du site, j'ai développé :</p>
+              <ul>
+                <li>Galerie des produits</li>
+                <li>Mise en place et gestion d'un panier d'achat</li>
+                <li>Mise en place du paiement via Stripe</li>
+                <li>Formulaire de contact</li>
+                <li>Sécurisation des routes API</li>
+                <li>CRUD complet des comptes clients et employés</li>
+                <li>Rôles administrateur et modérateur</li>
+                <li>Messagerie interne entre les clients et les employés</li>
+                <li>Gestion des commandes</li>
+                <li>Gestion des stocks des produits</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">Stripe</p><p class="sz-tile_sub">paiement en ligne</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">2 espaces</p><p class="sz-tile_sub">clients et employés</p></div>
+            </div>
+          </div>
+
+          <div class="tab-content pp_panel pp_panel--full" id="ozes-func" role="tabpanel">
+            <div class="pp_groups">
+              <div class="pp_group">
+                <h3 class="pp_group-title">Public</h3>
                 <ul>
                   <li>Formulaire de contact</li>
                   <li>Galerie des produits</li>
@@ -455,17 +498,18 @@
                   <li>Mise en place et gestion d'un panier d'achat</li>
                   <li>Gestion du panier en local storage</li>
                   <li>Affichage dynamique des produits inclus dans le panier</li>
-                  <li>Prise en charge des informations du clients sans compte client</li>
-                  <li>Prise en charge des informations du clients avec compte client</li>
+                  <li>Prise en charge des informations des clients sans compte client</li>
+                  <li>Prise en charge des informations des clients avec compte client</li>
                   <li>Prise en charge des achats</li>
                   <li>Mise en place du paiement via Stripe</li>
                 </ul>
-
-                <p class="fonctionnalities-title">Espace client</p>
+              </div>
+              <div class="pp_group">
+                <h3 class="pp_group-title">Espace client</h3>
                 <ul>
                   <li>CRUD comptes clients</li>
                   <li>Création et connexion aux comptes clients</li>
-                  <li>Dashboards client</li>
+                  <li>Dashboard client</li>
                   <li>Affichage des commandes</li>
                   <li>Messagerie SAV</li>
                   <li>Formulaire de mise à jour des informations de livraison</li>
@@ -473,210 +517,260 @@
                   <li>Suppression de compte</li>
                 </ul>
               </div>
-
-              <div class="fonctionnalities-colonne">
-                <p class="fonctionnalities-title">Espace employés</p>
+              <div class="pp_group">
+                <h3 class="pp_group-title">Espace employés</h3>
                 <ul>
                   <li>Sécurisation backend des routes API privées</li>
                   <li>Sécurisation frontend des comptes clients et employés</li>
                   <li>CRUD comptes employés</li>
                   <li>Connexion aux comptes employés</li>
                   <li>Dashboards employés</li>
-                  <li>Rôle administrateur et modérateur</li>
+                  <li>Rôles administrateur et modérateur</li>
                   <li>Gestion des commandes</li>
                   <li>Messagerie SAV</li>
                   <li>Gestion des stocks des produits</li>
                   <li>Gestion des catégories</li>
                   <li>Formulaire de mise à jour des coordonnées employés</li>
-                  <li>Gestion des profils employés uniquement pour le role administrateur</li>
+                  <li>Gestion des profils employés (rôle administrateur uniquement)</li>
                   <li>Création de compte et attribution de rôle</li>
                   <li>Mise à jour des informations et du rôle</li>
                   <li>Suppression de compte</li>
                 </ul>
               </div>
-            </article>
+            </div>
           </div>
 
-          <div class="maquettesHtml-img mobile tab-content" id="ozes-mobile">
-            <figure>
-              <figcaption>Page d'accueil</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileAccueil.jpg" alt="maquette du projet"
-                title="Mobile - Accueil">
-            </figure>
-            <figure>
-              <figcaption>Header & Footer</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileHeaderFooter.jpg" alt="maquette du projet"
-                title="Mobile - Header et Footer">
-            </figure>
-            <figure>
-              <figcaption>Page produits</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileLeStore.jpg" alt="maquette du projet"
-                title="Mobile - Le store">
-            </figure>
-            <figure>
-              <figcaption>Panier</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobilePanier.jpg" alt="maquette du projet"
-                title="Mobile - Panier">
-            </figure>
-            <figure>
-              <figcaption>Messagerie</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileMessagerie.jpg" alt="maquette du projet"
-                title="Mobile - Messagerie côté employés">
-            </figure>
+          <div class="tab-content pp_panel pp_panel--full" id="ozes-mobile" role="tabpanel">
+            <div class="pp_gallery pp_gallery--mobile">
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileAccueil.jpg" alt="Maquette mobile de la page d'accueil" loading="lazy" />
+                <figcaption>Page d'accueil</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileHeaderFooter.jpg" alt="Maquette mobile du header et du footer" loading="lazy" />
+                <figcaption>Header et footer</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileLeStore.jpg" alt="Maquette mobile de la page produits" loading="lazy" />
+                <figcaption>Page produits</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobilePanier.jpg" alt="Maquette mobile du panier" loading="lazy" />
+                <figcaption>Panier</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-MobileMessagerie.jpg" alt="Maquette mobile de la messagerie côté employés" loading="lazy" />
+                <figcaption>Messagerie</figcaption>
+              </figure>
+            </div>
           </div>
 
-          <div class="maquettesHtml-img desktop tab-content" id="ozes-desktop">
-            <figure>
-              <figcaption>Page d'accueil</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopAccueil.jpg" alt="maquette du projet"
-                title="Desktop - Accueil">
-            </figure>
-            <figure>
-              <figcaption>Page produits</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopLeStore.jpg" alt="maquette du projet"
-                title="Desktop - Le store">
-            </figure>
-            <figure>
-              <figcaption>Panier</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopPanier.jpg" alt="maquette du projet"
-                title="Desktop - Panier">
-            </figure>
-            <figure>
-              <figcaption>Messagerie</figcaption>
-              <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopMessagerie.jpg" alt="maquette du projet"
-                title="Desktop - Messagerie côté employés">
-            </figure>
+          <div class="tab-content pp_panel pp_panel--full" id="ozes-desktop" role="tabpanel">
+            <div class="pp_gallery pp_gallery--desktop">
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopAccueil.jpg" alt="Maquette desktop de la page d'accueil" loading="lazy" />
+                <figcaption>Page d'accueil</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopLeStore.jpg" alt="Maquette desktop de la page produits" loading="lazy" />
+                <figcaption>Page produits</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopPanier.jpg" alt="Maquette desktop du panier" loading="lazy" />
+                <figcaption>Panier</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/images/contenu/PROJETS_OZES_SITE-DesktopMessagerie.jpg" alt="Maquette desktop de la messagerie côté employés" loading="lazy" />
+                <figcaption>Messagerie</figcaption>
+              </figure>
+            </div>
           </div>
+
         </div>
       </div>
 
       <!-- Popup TricksTrack -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>TricksTrack</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'tricks-desc')">Description</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-tricks-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoTrickTracks.png" alt="" />
+            <span>TricksTrack · Skateboard</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="tricks-desc">
-            <div class="popup-links">
-              <a href="https://github.com/Sylvain-Z/trickstrack" target="_blank">GitHub Repo <i class="fa-solid fa-link fa-xs"></i></a>
-              <a href="https://trickstrack.vercel.app/" target="_blank">App Démo <i class="fa-solid fa-link fa-xs"></i></a>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-tricks-title" class="pp_title">TricksTrack</h2>
+              <p class="pp_role">Suivi de performances sportives</p>
+              <p class="pp_meta">Axé sur la pratique et le partage autour du skateboard</p>
             </div>
-            <div class="skills">
-              <div class="technologies">
-                <img class="logo" src="./assets/images/logos/icons8-react-native-256.png" alt="logo react"
-                  title="react.js" />
-                <div class="merge_logo">
-                  <img class="logo merge_logo1" src="./assets/images/logos/icons8-nodejs-240.png" alt="logo node"
-                    title="node.js" />
-                  <img class="logo merge_logo2" src="./assets/images/logos/icons8-nodejs-256.png" alt="logo node js"
-                    title="node.js" />
-                </div>
-                <img class="logo" src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="logo mysql"
-                  title="mysql" />
-                <img class="logo" src="./assets/images/logos/greensock.png" alt="logo greensock" title="greensock" />
-                <img class="logo" src="./assets/images/logos/icons8-toupet-240.png" alt="logo sass" title="scss" />
-              </div>
-            </div>
-            <p><strong>Site de suivi de performances sportives. Axé sur la pratique et le partage lié au
-                Skateboard.</strong></p>
-            <ul>
-              <li>Galerie videos communautaire</li>
-              <li>Jeu Skate Dice</li>
-              <li>Comptes utilisateurs</li>
-              <li>Upload de vidéo avec tags</li>
-              <li>Animations Greensock</li>
-              <li>Mobile First</li>
-            </ul>
-            <p><strong>À venir</strong></p>
-            <ul>
-              <li>Section commentaires</li>
-              <li>Gestion de liste de tâches à effectuer</li>
-              <li>Gestion des catégories</li>
-            </ul>
           </div>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-react-native-256.png" alt="" />React</li>
+              <li><img src="./assets/images/logos/icons8-nodejs-256.png" alt="" />Node.js</li>
+              <li><img src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="" />MySQL</li>
+              <li><img src="./assets/images/logos/greensock.png" alt="" />GSAP</li>
+              <li><img src="./assets/images/logos/icons8-toupet-240.png" alt="" />Sass</li>
+            </ul>
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://trickstrack.vercel.app/" target="_blank" rel="noopener">Voir la démo <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+              <a class="sz-btn sz-btn--ghost" href="https://github.com/Sylvain-Z/trickstrack" target="_blank" rel="noopener">Voir le code <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="tab-content pp_panel active" id="tricks-desc" role="tabpanel">
+            <div class="pp_text">
+              <ul>
+                <li>Galerie vidéos communautaire</li>
+                <li>Jeu Skate Dice</li>
+                <li>Comptes utilisateurs</li>
+                <li>Upload de vidéos avec tags</li>
+                <li>Animations GreenSock</li>
+                <li>Mobile first</li>
+              </ul>
+              <p><strong>À venir</strong></p>
+              <ul>
+                <li>Section commentaires</li>
+                <li>Gestion de liste de tâches à effectuer</li>
+                <li>Gestion des catégories</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">Skate Dice</p><p class="sz-tile_sub">jeu intégré</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">GSAP</p><p class="sz-tile_sub">animations</p></div>
+            </div>
+          </div>
+
         </div>
       </div>
 
       <!-- Popup CandidaTrace -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>CandidaTrace</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'candida-desc')">Description</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-candida-title">
+          <div class="pp_bar">
+            <span><span class="pp_bar-name--candida">CandidaTrace</span> · Projet d'apprentissage</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="candida-desc">
-            <div class="popup-links">
-              <a href="https://github.com/Sylvain-Z/candidatrace" target="_blank">GitHub Repo <i class="fa-solid fa-link fa-xs"></i></a>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-candida-title" class="pp_title">CandidaTrace</h2>
+              <p class="pp_role">Application de suivi de candidatures</p>
+              <p class="pp_meta">Projet d'apprentissage</p>
             </div>
-            <div class="skills">
-              <div class="technologies">
-                <img class="logo" src="./assets/images/logos/icons8-angular-96resized.png" alt="logo angular"
-                  title="angular" />
-                <img class="logo typescript" src="./assets/images/logos/icons8-typescript-96resized.png"
-                  alt="logo typescript" title="typescript" />
-                <img class="logo" src="./assets/images/logos/icons8-logo-de-printemps-144.png" alt="logo spring boot"
-                  title="spring Boot" />
-                <img class="logo" src="./assets/images/logos/icons8-logo-java-coffee-cup-144.png" alt="logo Java"
-                  title="java" />
-                <img class="logo" src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="logo mysql"
-                  title="mysql" />
-                <img class="logo" src="./assets/images/logos/icons8-toupet-240.png" alt="logo sass" title="scss" />
-              </div>
-            </div>
-            <p><strong>Projet d'apprentissage · Application de suivi de candidatures</strong></p>
-            <p>Un projet pour sortir de ma stack habituelle (React / Node.js) et explorer un écosystème
-              différent : Angular côté frontend, Java et Spring Boot côté backend.</p>
-            <ul>
-              <li>Structure de l'application avec Angular</li>
-              <li>Page de connexion et profil utilisateur</li>
-              <li>Protection des routes authentifiées</li>
-              <li>API REST avec Spring Boot</li>
+          </div>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-angular-96.png" alt="" />Angular</li>
+              <li><img src="./assets/images/logos/icons8-typescript-96.png" alt="" />TypeScript</li>
+              <li><img src="./assets/images/logos/icons8-logo-de-printemps-144.png" alt="" />Spring Boot</li>
+              <li><img src="./assets/images/logos/icons8-logo-java-coffee-cup-144.png" alt="" />Java</li>
+              <li><img src="./assets/images/logos/icons8-logo-de-mysql-240.png" alt="" />MySQL</li>
+              <li><img src="./assets/images/logos/icons8-toupet-240.png" alt="" />Sass</li>
             </ul>
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://github.com/Sylvain-Z/candidatrace" target="_blank" rel="noopener">Voir le code <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
           </div>
+
+          <div class="tab-content pp_panel active" id="candida-desc" role="tabpanel">
+            <div class="pp_text">
+              <p>Un projet pour sortir de ma stack habituelle (React / Node.js) et explorer un écosystème
+                différent : Angular côté frontend, Java et Spring Boot côté backend.</p>
+              <ul>
+                <li>Structure de l'application avec Angular</li>
+                <li>Page de connexion et profil utilisateur</li>
+                <li>Protection des routes authentifiées</li>
+                <li>API REST avec Spring Boot</li>
+              </ul>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">Angular</p><p class="sz-tile_sub">côté frontend</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">Spring Boot</p><p class="sz-tile_sub">API REST en Java</p></div>
+            </div>
+          </div>
+
         </div>
       </div>
 
       <!-- Popup Mon Portfolio -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>Mon Portfolio</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'portfolio-desc')">Description</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-portfolio-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoSZ.png" alt="" />
+            <span>Mon portfolio · Site actuel</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="portfolio-desc">
-            <p>Le site sur lequel vous naviguez. Réalisé en mobile first.</p>
-            <p>Technologies: HTML, CSS, JavaScript</p>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-portfolio-title" class="pp_title">Mon portfolio</h2>
+              <p class="pp_role">Le site sur lequel vous naviguez</p>
+              <p class="pp_meta">Réalisé en mobile first</p>
+            </div>
           </div>
+
+          <div class="pp_row">
+            <ul class="pp_stack" aria-label="Technologies">
+              <li><img src="./assets/images/logos/icons8-html-240.png" alt="" />HTML</li>
+              <li><img src="./assets/images/logos/icons8-css-240.png" alt="" />CSS</li>
+              <li><img src="./assets/images/logos/icons8-javascript-256.png" alt="" />JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="tab-content pp_panel active" id="portfolio-desc" role="tabpanel">
+            <div class="pp_text">
+              <p>Le site sur lequel vous naviguez, réalisé en mobile first, sans framework.</p>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">Mobile first</p><p class="sz-tile_sub">HTML, CSS, JavaScript</p></div>
+            </div>
+          </div>
+
         </div>
       </div>
 
-
       <!-- Popup OZES STORE (Produits) -->
-      <div class="popup_ctn">
-        <div class="popup_box">
-          <button class="closePopup_btn">&times;</button>
-          <h2>OZES STORE - Direction artistique</h2>
-          <div class="tabs">
-            <button class="tab-button" onclick="openTab(event, 'ozesproduits-desc')">Description</button>
+      <div class="popup_ctn pp">
+        <div class="popup_box" role="dialog" aria-modal="true" aria-labelledby="pp-ozesproduits-title">
+          <div class="pp_bar">
+            <img class="pp_bar-logo" src="./assets/images/logos/LogoOZES.png" alt="" />
+            <span>OZES STORE · Direction artistique</span>
+            <button class="closePopup_btn pp_close" type="button" aria-label="Fermer">&times;</button>
           </div>
-          <div class="tab-content" id="ozesproduits-desc">
-            <div class="popup-links">
-              <a href="https://www.behance.net/gallery/115202851/Ozes-Store-Collection-1"
-                target="_blank">Voir t-shirts <i class="fa-solid fa-link fa-xs"></i></a>
-              <a href="https://www.behance.net/gallery/122645939/Bagues-Ozes-Store" target="_blank">Voir
-                bagues <i class="fa-solid fa-link fa-xs"></i></a>
+
+          <div class="pp_head">
+            <div class="pp_head-main">
+              <h2 id="pp-ozesproduits-title" class="pp_title">OZES STORE</h2>
+              <p class="pp_role">Direction artistique</p>
+              <p class="pp_meta">Projet entrepreneurial</p>
             </div>
-            <p><strong>Projet entrepreneurial</strong></p>
-            <p>Directeur artistique et responsable du projet, je l'ai géré et réalisé dans son entièreté. Du développement de la collection de vêtements en passant par la
-              création d'une collection de bague, mon objectif a été de donner à cette marque, Ozes Store, une identité
-              unique et originale.</p>
-            <p>Au-delà de consolider mes compétences de designer produit et graphique, ce projet m'a énormément appris
-              sur le monde de l'entreprise et la gestion de projet.</p>
           </div>
+
+          <div class="pp_row">
+            <div class="pp_links">
+              <a class="sz-btn sz-btn--solid" href="https://www.behance.net/gallery/115202851/Ozes-Store-Collection-1" target="_blank" rel="noopener">Voir les t-shirts <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+              <a class="sz-btn sz-btn--ghost" href="https://www.behance.net/gallery/122645939/Bagues-Ozes-Store" target="_blank" rel="noopener">Voir les bagues <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>
+            </div>
+          </div>
+
+          <div class="tab-content pp_panel active" id="ozesproduits-desc" role="tabpanel">
+            <div class="pp_text">
+              <p>Directeur artistique et responsable du projet, je l'ai géré et réalisé dans son entièreté. Du
+                développement de la collection de vêtements à la création d'une collection de bagues, mon objectif a été
+                de donner à cette marque, Ozes Store, une identité unique et originale.</p>
+              <p>Au-delà de consolider mes compétences de designer produit et graphique, ce projet m'a énormément appris
+                sur le monde de l'entreprise et la gestion de projet.</p>
+            </div>
+            <div class="pp_facts">
+              <div class="sz-tile sz-tile--yellow"><p class="sz-tile_big">T-shirts</p><p class="sz-tile_sub">collection de vêtements</p></div>
+              <div class="sz-tile sz-tile--dark"><p class="sz-tile_big">Bagues</p><p class="sz-tile_sub">collection de bijoux</p></div>
+            </div>
+          </div>
+
         </div>
       </div>
 

@@ -1,0 +1,432 @@
+/* ==========================================================================
+   POPUPS PROJETS (nouveau modèle, classe .pp sur .popup_ctn)
+   Fenêtre d'app comme la carte du hero : bandeau, en-tête, stack,
+   liens, onglets en pastilles, texte + tuiles.
+   Réutilise les tokens et composants de style-showcase.css.
+   ========================================================================== */
+
+/* Fond : la page reste visible, floutée */
+.popup_ctn.pp {
+    inset: 0;
+    padding: var(--space-m);
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    background: rgba(20, 20, 20, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: none;
+    overflow-y: auto;
+    z-index: 3000; /* au-dessus du header (2000) et des boutons fixes */
+}
+
+/* La popup vit dans <main> : on passe <main> devant le header quand elle est ouverte */
+body.noscroll .main_page {
+    z-index: 2500;
+}
+
+/* Les repères fixes de la page se cachent quand une popup est ouverte */
+body.noscroll .sz-scroll,
+body.noscroll .back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* La fenêtre */
+.pp .popup_box {
+    width: 100%;
+    max-width: 960px;
+    max-height: calc(100svh - 2 * var(--space-m));
+    padding: 0;
+    background: var(--White);
+    border-radius: var(--border-radius-l);
+    box-shadow: 0 30px 80px -20px rgba(20, 20, 20, 0.45);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .popup_ctn.pp.active .popup_box {
+        animation: ppIn 0.35s var(--sz-ease) both;
+    }
+}
+
+@keyframes ppIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Bandeau de fenêtre */
+.pp_bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px var(--space-m);
+    border-bottom: 1px solid var(--sz-line);
+    background: rgba(250, 250, 250, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-family: 'Caviar Dreams', sans-serif;
+    font-size: var(--font-size-m);
+    color: var(--sz-muted);
+}
+
+.pp_bar-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+
+/* Bouton fermer : annule le rond rouge de l'ancien modèle */
+.pp .pp_close {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--Black);
+    font-size: 26px;
+    line-height: 1;
+    transition: background-color 0.2s, transform 0.2s var(--sz-ease);
+}
+
+.pp .pp_close:hover { background: var(--sz-cream); }
+.pp .pp_close:active { transform: scale(0.94); }
+
+.pp .pp_close:focus-visible,
+.pp .tab-button:focus-visible {
+    outline: 2px solid var(--Yellow);
+    outline-offset: 2px;
+}
+
+/* En-tête du projet */
+.pp_head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-l) var(--space-l) var(--space-m);
+}
+
+.pp .pp_title {
+    font-family: 'Caviar Dreams', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-transform: none;
+    color: var(--Black);
+    margin: 0 0 var(--space-xs);
+}
+
+/* Nom du projet en couleur dans le bandeau, en guise de logo (vert repris de sa capture) */
+.pp_bar-name--candida {
+    font-family: 'Caviar Dreams Bold', sans-serif;
+    color: #00ad78;
+}
+
+.pp .pp_title::before,
+.pp .pp_title::after {
+    content: none;
+}
+
+.pp_role {
+    font-family: 'Caviar Dreams Bold', sans-serif;
+    font-size: var(--font-size-l);
+    color: var(--Black);
+}
+
+.pp_meta {
+    margin-top: 2px;
+    font-size: var(--font-size-m);
+    color: var(--sz-muted);
+}
+
+/* Stack + liens */
+.pp_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+    padding: 0 var(--space-l) var(--space-m);
+}
+
+.pp_stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.pp_stack li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 6px 12px 6px 6px;
+    border-radius: var(--border-radius-pills);
+    background: var(--sz-cream);
+    font-family: 'NeutraText Bold', sans-serif;
+    font-size: var(--font-size-s);
+}
+
+.pp_stack img {
+    width: 24px;
+    height: 24px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--White);
+    object-fit: contain;
+}
+
+.pp_links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+/* Onglets en pastilles */
+.pp .pp_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 var(--space-l);
+    padding: 4px;
+    width: fit-content;
+    border-radius: var(--border-radius-pills);
+    background: var(--sz-cream);
+}
+
+.pp .tab-button {
+    min-height: 40px;
+    padding: 0 var(--space-m);
+    border: 0;
+    border-radius: var(--border-radius-pills);
+    background: transparent;
+    font-family: 'Caviar Dreams Bold', sans-serif;
+    font-size: var(--font-size-m);
+    text-transform: none;
+    color: var(--sz-muted);
+    transform: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pp .tab-button:hover {
+    color: var(--Black);
+    background: rgba(20, 20, 20, 0.05);
+    transform: none;
+}
+
+.pp .tab-button.active,
+.pp .tab-button.active:hover {
+    background: var(--Black);
+    color: var(--White);
+    transform: none;
+}
+
+/* Contenu d'un onglet : texte + tuiles */
+.pp .pp_panel {
+    max-height: none;
+    overflow: visible;
+    padding: var(--space-m) var(--space-l) var(--space-l);
+    gap: var(--space-m);
+}
+
+.pp_text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    font-size: var(--font-size-m);
+    line-height: 1.55;
+    color: rgb(55, 52, 48);
+}
+
+.pp_text strong {
+    font-family: 'NeutraText Bold', sans-serif;
+    font-weight: normal;
+    color: var(--Black);
+}
+
+.pp_text ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pp_text li {
+    position: relative;
+    padding-left: 22px;
+    list-style: none;
+}
+
+.pp_text li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--Yellow);
+}
+
+.pp_facts {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+}
+
+.pp_facts .sz-tile {
+    min-height: 120px;
+    box-shadow: none;
+}
+
+.pp_facts .sz-tile_big {
+    font-size: clamp(26px, 2.4vw, 34px);
+}
+
+/* Fonctionnalités : groupes en colonnes */
+.pp_lead {
+    font-family: 'NeutraText Bold', sans-serif;
+    color: var(--Black);
+}
+
+.pp_groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-s);
+    align-items: start;
+}
+
+.pp_group {
+    padding: var(--space-m);
+    border-radius: var(--border-radius-m);
+    background: var(--sz-cream);
+}
+
+.pp .pp_group-title {
+    margin: 0 0 var(--space-s);
+    font-family: 'Caviar Dreams Bold', sans-serif;
+    font-size: var(--font-size-l);
+    text-align: left;
+    text-transform: none;
+    color: var(--Black);
+}
+
+.pp_group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pp_group li {
+    position: relative;
+    padding-left: 22px;
+    list-style: none;
+    font-size: var(--font-size-m);
+    line-height: 1.45;
+    color: rgb(55, 52, 48);
+}
+
+.pp_group li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--Yellow);
+}
+
+/* Maquettes : galerie */
+.pp_gallery {
+    display: grid;
+    gap: var(--space-m) var(--space-s);
+}
+
+.pp_gallery--desktop { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.pp_gallery--mobile  { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+.pp_gallery figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+}
+
+.pp_gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-s);
+    box-shadow: 0 0 0 1px var(--sz-line), 0 10px 24px -14px rgba(20, 20, 20, 0.35);
+    transition: transform 0.3s var(--sz-ease);
+}
+
+.pp_gallery figure:hover img { transform: scale(1.02); }
+
+.pp .pp_gallery figcaption {
+    font-size: var(--font-size-s);
+    color: var(--sz-muted);
+}
+
+/* Grand écran : texte à gauche, tuiles à droite */
+@media screen and (min-width: 781px) {
+    .pp .pp_panel.active {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .pp .pp_panel--full.active {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+    .popup_ctn.pp {
+        padding: var(--space-xs);
+        align-items: flex-end;
+    }
+
+    .pp .popup_box {
+        max-height: calc(100svh - var(--space-xs) * 2);
+        border-radius: var(--border-radius-m);
+    }
+
+    .pp_head,
+    .pp_row,
+    .pp .pp_panel {
+        padding-left: var(--space-m);
+        padding-right: var(--space-m);
+    }
+
+    .pp_head {
+        flex-direction: column-reverse;
+        gap: var(--space-s);
+        padding-top: var(--space-m);
+    }
+
+    .pp .pp_tabs {
+        margin: 0 var(--space-m);
+        border-radius: var(--border-radius-m);
+    }
+
+    .pp_links,
+    .pp_links .sz-btn {
+        width: 100%;
+    }
+
+    .pp_facts {
+        grid-template-columns: 1fr 1fr;
+    }
+}

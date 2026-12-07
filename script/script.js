@@ -77,6 +77,9 @@ function openPopupOnCardClick() {
                 if (defaultTab) {
                     defaultTab.click();
                 }
+
+                // Place le focus dans la popup (clavier et lecteurs d'écran)
+                popupContainers[index].querySelector('.closePopup_btn')?.focus({ preventScroll: true });
             }
         });
     });
@@ -140,22 +143,37 @@ function openTab(evt, tabId) {
 
   // Cacher tous les contenus
   tabs.forEach(tab => {
+    tab.classList.remove('active');
     tab.style.display = 'none';
   });
 
   // Retirer l'état actif de tous les boutons
   buttons.forEach(btn => {
     btn.classList.remove('active');
+    btn.setAttribute('aria-selected', 'false');
   });
 
   // Afficher l'onglet sélectionné
   const selectedTabs = popupBox.querySelectorAll(`#${tabId}`);
   selectedTabs.forEach(tab => {
-    tab.style.display = 'flex';
+    tab.classList.add('active');
+    // Les popups au nouveau modèle (.pp_panel) gèrent leur mise en page en CSS
+    tab.style.display = tab.classList.contains('pp_panel') ? '' : 'flex';
   });
 
   // Marquer le bouton comme actif
   evt.currentTarget.classList.add('active');
+  evt.currentTarget.setAttribute('aria-selected', 'true');
+}
+
+/* Fermer la popup ouverte avec la touche Échap */
+function closePopUpOnEscape() {
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openPopup = document.querySelector('.popup_ctn.active');
+    const closeButton = openPopup?.querySelector('.closePopup_btn');
+    if (closeButton) closeButton.click();
+  });
 }
 
 /* TOGGLE SKILLS LIST */
@@ -215,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openPopUp();
     closePopUp();
     closePopUpOnBackdropClick();
+    closePopUpOnEscape();
 
     showList();
     hideList();
