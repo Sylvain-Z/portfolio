@@ -195,14 +195,15 @@
 
 h2.sz-hero_title {
     font-family: 'Caviar Dreams', sans-serif;
-    font-size: clamp(32px, 4.4vw, 56px);
+    font-size: clamp(28px, 3.2vw, 44px);
     line-height: 1.02;
     letter-spacing: -0.02em;
     color: var(--Black);
     text-align: left;
     text-transform: none;
     margin: 0 0 var(--space-m);
-    max-width: 12ch;
+    max-width: 24ch;
+    text-wrap: balance;
 }
 
 h2.sz-hero_title::before,
@@ -412,7 +413,7 @@ body.page-scrolled .sz-scroll {
 
 /* ---------- Laptop / desktop ---------- */
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1280px) {
     .sz-hero {
         min-height: calc(100svh - var(--header-h, 126px));
         padding-bottom: 80px;
